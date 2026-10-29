@@ -19,12 +19,12 @@ const projects = [
   },
   {
     number: "02",
-    title: "SDN Citapen CMS",
-    type: "FULL-STACK",
-    description: "A complete school CMS built from scratch — 46 routes and 180+ files, shipped across 9 structured build steps. Neobrutalist design system throughout.",
+    title: "VEXLANE",
+    type: "WEB-APP",
+    description: "VEXLANE is a web app for motorcycle touring groups. Everybody sees everybody on one map, the group shares one destination, and each rider gets a route from the place they are actually standing, not from where the leader started. It is made to live inside an Android WebView, to be hosted for free on GitHub Pages, and to need no server of ours.",
     stack: ["Next.js 15", "TypeScript", "Tailwind v4", "Firebase", "Cloudinary"],
-    github: "",
-    demo: ""
+    github: "https://github.com/RXSofc/touringmaps",
+    demo: "https://github.com/RXSofc/touringmaps/releases/tag/APP"
   },
   {
     number: "03",
