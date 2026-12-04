@@ -2,218 +2,380 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ARIQ / ARCHIVE</title>
-<meta name="description" content="Personal archive of Moch Ariiq Aditya — developer & tinkerer." />
-<meta name="theme-color" content="#F0EDE5" />
-
-<meta property="og:type" content="website" />
-<meta property="og:title" content="ARIQ / ARCHIVE" />
-<meta property="og:description" content="Personal archive of Moch Ariiq Aditya — developer & tinkerer." />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="ARIQ / ARCHIVE" />
-<meta name="twitter:description" content="Personal archive of Moch Ariiq Aditya — developer & tinkerer." />
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F0EDE5'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-size='20' fill='%23060D0C' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
-
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ARIQ / TEARDOWN</title>
+<meta name="description" content="Moch Ariiq Aditya — developer & tinkerer. A portfolio you take apart by scrolling." />
+<meta name="theme-color" content="#050807" />
+<meta property="og:title" content="ARIQ / TEARDOWN" />
+<meta property="og:description" content="A portfolio you take apart by scrolling, down to the silicon." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050807'/%3E%3Cpath fill='%23c6ff3d' fill-rule='evenodd' d='M8 8h16v16H8zM16 11l-4.5 10h2l.9-2.2h3.2l.9 2.2h2zM15.1 17.1L16 14.7l.9 2.4zM10 4h2v4h-2zM15 4h2v4h-2zM20 4h2v4h-2zM10 24h2v4h-2zM15 24h2v4h-2zM20 24h2v4h-2z'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-<link rel="preconnect" href="https://cdn.jsdelivr.net" />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#050807;--lime:#c6ff3d;--hot:#ff5a1f;--dim:#93a39a;--line:rgba(198,255,61,.3);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#e8efe9;font:400 1rem/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75)),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+#boot{position:fixed;inset:0;z-index:99;background:var(--ink);display:grid;place-content:center;gap:.8rem;font:500 .8rem var(--mono);letter-spacing:.2em;color:var(--lime);text-align:center;transition:opacity .6s,visibility .6s}
+#boot.off{opacity:0;visibility:hidden}
+#boot b{display:block;height:2px;background:var(--line);width:min(260px,70vw);margin-inline:auto}
+#boot b i{display:block;height:100%;width:0;background:var(--lime);transition:width .2s}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:1.5rem;padding:.9rem clamp(1rem,4vw,2.5rem);font:500 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700}
+.brand svg{width:26px;height:26px;color:var(--lime)}
+.nav ul{display:flex;gap:1.2rem;list-style:none;margin-left:auto}
+.nav a.c{color:var(--dim);text-decoration:none;padding:.5rem 0;transition:color .2s}
+.nav a.c:hover,.nav a.c.on{color:var(--lime)}
+#hud{position:fixed;left:clamp(1rem,4vw,2.5rem);bottom:1rem;z-index:20;font:500 .68rem var(--mono);letter-spacing:.16em;color:var(--dim);pointer-events:none}
+main{position:relative;z-index:2;pointer-events:none}
+.ch{position:relative;height:var(--h)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;padding:5.5rem clamp(1rem,4vw,2.5rem) 3rem;display:flex;flex-direction:column;justify-content:flex-end}
+.card{pointer-events:auto;background:rgba(5,8,7,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);padding:1.2rem 1.4rem;max-width:30rem}
+.tag{font:500 .68rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+h1{font-weight:700;text-transform:uppercase;line-height:.84;font-size:clamp(3rem,12vw,10.5rem);letter-spacing:-.04em}
+h1 span{display:block}
+h1 .o{color:transparent;-webkit-text-stroke:2px #e8efe9}
+h1 .l{color:var(--lime)}
+h1 .h{color:var(--hot);padding-left:.6em}
+.role{margin-top:1.2rem;font:500 .8rem var(--mono);letter-spacing:.2em;color:var(--lime)}
+.sub{max-width:28rem;color:var(--dim);margin-top:.5rem}
+h2{font-size:clamp(1.8rem,4.5vw,3.6rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:.5rem 0 .8rem}
+.card p{color:var(--dim)}
+.proj{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1rem;align-items:end}
+#plist{display:grid;gap:.4rem}
+#plist button{pointer-events:auto;cursor:pointer;text-align:left;font:500 .85rem var(--mono);letter-spacing:.08em;color:var(--dim);background:rgba(5,8,7,.78);border:1px solid var(--line);padding:.7rem .9rem;min-height:44px;transition:.2s}
+#plist button i{font-style:normal;color:var(--hot);margin-right:.7rem}
+#plist button:hover,#plist button.on{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+#plist button:hover i,#plist button.on i{color:var(--ink)}
+#pinfo{justify-self:end}
+#pinfo h3{font-size:1.6rem;text-transform:uppercase;letter-spacing:-.02em}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0}
+.tags span{font:500 .68rem var(--mono);border:1px solid var(--line);padding:.2rem .5rem;color:var(--lime)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;margin:.2rem .4rem 0 0;font:700 .72rem var(--mono);letter-spacing:.14em;text-decoration:none;color:var(--ink);background:var(--lime);border:1px solid var(--lime);transition:transform .15s}
+.btn.g{background:transparent;color:var(--lime)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn[aria-disabled]{opacity:.45;pointer-events:none}
+.dive{justify-content:center}
+.lyr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);max-width:48rem;pointer-events:none}
+.gauge{list-style:none;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.gauge::before{content:"";position:absolute;left:11px;top:22px;bottom:22px;width:2px;background:var(--line)}
+.gauge button{pointer-events:auto;position:relative;display:flex;align-items:center;gap:.8rem;min-height:44px;background:none;border:0;cursor:pointer;color:var(--dim);font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:left;transition:color .25s}
+.gauge button::before{content:"";flex:none;width:14px;height:14px;margin-left:5px;border:2px solid var(--line);background:var(--ink);z-index:1;transition:.3s}
+.gauge button i{font-style:normal;color:var(--hot)}
+.gauge button:hover{color:var(--lime)}
+.gauge button.past::before{background:var(--lime);border-color:var(--lime);opacity:.45}
+.gauge button.on{color:var(--lime)}
+.gauge button.on::before{background:var(--hot);border-color:var(--hot);box-shadow:0 0 0 4px rgba(255,90,31,.25),0 0 18px var(--hot)}
+.lyr-body{position:relative;isolation:isolate;min-height:16rem;display:flex;flex-direction:column;justify-content:center}
+.lyr-body::before{content:"";position:absolute;inset:-2rem -3rem -2rem -5rem;z-index:-1;background:radial-gradient(closest-side,rgba(5,8,7,.88),rgba(5,8,7,.5) 65%,transparent)}
+.lyr-letter{position:absolute;right:-1rem;top:50%;translate:0 -50%;z-index:-1;font-weight:700;font-size:clamp(9rem,26vw,20rem);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(198,255,61,.2)}
+#lyrH{font-size:clamp(2.2rem,6vw,4.5rem);line-height:.95;text-transform:uppercase;letter-spacing:-.03em;color:var(--lime);margin:.5rem 0 .9rem}
+#lyrP{max-width:30rem;font-size:1.1rem;color:#c3cec7}
+.swap .tag,.swap #lyrH,.swap #lyrP{animation:lyrIn .55s both}
+.swap #lyrH{animation-delay:.06s}.swap #lyrP{animation-delay:.14s}.swap .lyr-letter{animation:lyrFade .6s both}
+@keyframes lyrIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes lyrFade{from{opacity:0}}
+.lyr-all{display:none}
+.nogl .lyr-all{display:grid;gap:1rem;list-style:none}.nogl .lyr-all h3{color:var(--lime);text-transform:uppercase}.nogl .lyr-all p{color:var(--dim)}.nogl .lyr{display:none}
+.big{font-size:clamp(2.6rem,10vw,8rem);font-weight:700;line-height:.85;letter-spacing:-.04em;text-transform:uppercase}
+.big em{font-style:normal;color:var(--hot)}
+#channels{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem;margin-top:1.2rem;pointer-events:auto}
+.channel{display:block;text-decoration:none;background:rgba(5,8,7,.8);border:1px solid var(--line);padding:.9rem 1rem;min-height:44px;transition:.2s}
+.channel:hover{background:var(--lime);color:var(--ink);transform:translateY(-2px)}
+.channel small{display:block;font:500 .62rem var(--mono);letter-spacing:.18em;color:var(--hot)}
+.channel:hover small{color:var(--ink)}
+.channel b{font-size:1.05rem;word-break:break-all}
+.gh{font:500 .75rem var(--mono);letter-spacing:.12em;color:var(--dim);margin-top:.8rem}
+.gh b{color:var(--lime)}
+.nogl #gl,.nogl .shade,.nogl #hud{display:none}
+.nogl .ch{height:auto!important}.nogl .pin{position:static;height:auto;min-height:100vh;justify-content:center;gap:1.2rem}
+.nogl body,body.nogl{background:radial-gradient(ellipse at 30% 0,#10221a,var(--ink) 60%)}
+@media(max-width:720px){.lyr{grid-template-columns:1fr;gap:.6rem}.gauge{flex-direction:row;justify-content:space-between}.gauge::before{left:22px;right:22px;top:6px;bottom:auto;width:auto;height:2px}.gauge button{flex-direction:column;justify-content:flex-start;align-items:center;gap:.3rem;min-width:44px}.gauge button::before{margin-left:0}.gauge button span{display:none}.lyr-body{min-height:13rem}.lyr-body::before{inset:-1rem -1rem}.lyr-letter{right:0;opacity:.7}.nav ul{display:none}.proj{grid-template-columns:1fr}#pinfo{justify-self:stretch;max-width:none}.card{max-width:none}h1 .o{-webkit-text-stroke-width:1.5px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
+<div id="boot" role="status"><span id="bootT">POWERING ON</span><b><i id="bootB"></i></b></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
 
-<noscript>
-  <div class="noscript-banner">This archive needs JavaScript enabled to load the project index and contact channels.</div>
-</noscript>
-
-<!-- faint dotted background -->
-<div class="bg-grid" aria-hidden="true"></div>
-
-<!-- NAVIGATION -->
-<nav class="nav" aria-label="Archive index">
-  <a class="nav-brand" href="#identity">ARIQ<span>/ARCHIVE</span></a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">INDEX</button>
-  <ul id="nav-list" class="nav-list">
-    <li><a href="#identity"><em>01</em>IDENTITY</a></li>
-    <li><a href="#projects"><em>02</em>PROJECTS</a></li>
-    <li><a href="#about"><em>03</em>ABOUT</a></li>
-    <li><a href="#contact"><em>04</em>CONTACT</a></li>
+<nav class="nav" aria-label="Chapters">
+  <a class="brand" href="#hero"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 8h16v16H8zM16 11l-4.5 10h2l.9-2.2h3.2l.9 2.2h2zM15.1 17.1L16 14.7l.9 2.4zM10 4h2v4h-2zM15 4h2v4h-2zM20 4h2v4h-2zM10 24h2v4h-2zM15 24h2v4h-2zM20 24h2v4h-2z"/></svg>ARIQ/TEARDOWN</a>
+  <ul>
+    <li><a class="c" href="#hero">Identity</a></li><li><a class="c" href="#tear">Teardown</a></li><li><a class="c" href="#proj">Projects</a></li><li><a class="c" href="#dive">Layers</a></li><li><a class="c" href="#contact">Contact</a></li>
   </ul>
 </nav>
+<div id="hud" aria-hidden="true">LAYER 00 / SHELL</div>
 
 <main>
+<section class="ch" id="hero" style="--h:150vh"><div class="pin">
+  <h1><span class="o">Moch</span><span class="l">Ariiq</span><span class="h">Aditya</span></h1>
+  <p class="role">DEVELOPER / TINKERER</p>
+  <p class="sub">Building things with code, hardware and an unreasonable amount of curiosity. Scroll. Everything here comes apart.</p>
+</div></section>
 
-<!-- ============ 01 IDENTITY ============ -->
-<section id="identity" class="layer layer-1 identity">
-  <div class="wrap">
+<section class="ch" id="tear" style="--h:170vh"><div class="pin">
+  <div class="card"><span class="tag">01 / Teardown</span>
+  <h2>It started with curiosity.</h2>
+  <p>Not the tidy kind. The kind that takes things apart. So this page does too: shell off, board exposed.</p></div>
+</div></section>
 
-    <header class="id-meta reveal">
-      <span>ARCHIVE / 001</span>
-      <span class="id-meta-right">EST. 2026 · <span data-clock>00:00:00</span></span>
-    </header>
-
-    <div class="bento">
-      <!-- big type block -->
-      <div class="bento-type">
-        <h1 class="display reveal">
-          <span class="line">MOCH</span>
-          <span class="line">ARIIQ<sup>*</sup></span>
-          <span class="line indent">ADITYA</span>
-        </h1>
-        <p class="role reveal">DEVELOPER / TINKERER</p>
-        <p class="tagline reveal">Building things with code, hardware<br/>and an unreasonable amount of curiosity.</p>
-        <p class="footnote reveal"><sup>*</sup>yes, that's the full name.</p>
-      </div>
-
-      <!-- 3D mascot, no decorative frame — the render stands on its own -->
-      <figure class="bento-photo reveal">
-        <div class="avatar-3d" id="avatar-3d">
-          <canvas id="avatar-canvas" aria-label="Interactive 3D character mascot — drag to rotate"></canvas>
-          <div class="avatar-loading" id="avatar-loading" aria-hidden="true">LOADING MODEL…</div>
-          <div class="photo-monogram" aria-hidden="true">MAA</div>
-        </div>
-        <figcaption>FIG. 01 — THE MASCOT (LIVE)<br/>FILE: EVILVOIDTEAM_ICON.GLB · <span class="avatar-hint" id="avatar-hint">drag to rotate</span></figcaption>
-      </figure>
-
-      <!-- github card -->
-      <article class="bento-gh reveal" id="github-card">
-        <h2 class="label">CURRENT STATE / GITHUB</h2>
-        <div class="gh-body" id="gh-body">
-          <p class="gh-fallback">GITHUB<br/><a href="https://github.com/rixs4k">github.com/rixs4k</a></p>
-        </div>
-        <p class="sys-line">SYSTEM.STATUS / ONLINE</p>
-      </article>
-    </div>
-
-    <footer class="id-footer reveal">
-      <a class="btn-hard" href="#projects">SCROLL ↓ EXPLORE ARCHIVE</a>
-      <span class="coord">06°12′S 106°49′E</span>
-    </footer>
-
+<section class="ch" id="proj" style="--h:230vh"><div class="pin">
+  <div class="proj">
+    <div><span class="tag" style="display:block;margin-bottom:.5rem">02 / Components on the board</span><div id="plist" role="group" aria-label="Projects"></div></div>
+    <div class="card" id="pinfo" aria-live="polite"></div>
   </div>
-</section>
+</div></section>
 
-<!-- ============ 02 PROJECTS ============ -->
-<section id="projects" class="layer layer-2 projects">
-  <div class="wrap">
-    <header class="sec-head">
-      <h2 class="sec-title">PROJECT<span>_INDEX</span></h2>
-      <span class="sec-meta">05 ITEMS / STACKED CHRONOLOGICALLY</span>
-    </header>
-    <!-- folders injected by JS into #folder-stack -->
-    <ol class="folder-stack" id="folder-stack"></ol>
-    <p class="stack-hint">↑ tap a folder to open it</p>
-  </div>
-</section>
+<section class="ch dive" id="dive" style="--h:380vh"><div class="pin dive">
+  <span class="tag" style="margin-bottom:1rem">03 / Going down through the layers</span>
+  <div class="lyr"><ol class="gauge" id="gauge" aria-label="Layers"></ol><div class="lyr-body" aria-live="polite"><div class="lyr-letter" id="lyrL" aria-hidden="true"></div><span class="tag" id="lyrT"></span><h3 id="lyrH"></h3><p id="lyrP"></p></div></div>
+  <ul class="lyr-all" id="lyrAll"></ul>
+</div></section>
 
-<!-- ============ 03 ABOUT ============ -->
-<section id="about" class="layer layer-3 about">
-  <div class="wrap">
-    <header class="sec-head">
-      <h2 class="sec-title">PERSONAL<span>_LOG</span></h2>
-      <span class="sec-meta">HOW I GOT HERE</span>
-    </header>
-
-    <div class="about-grid">
-      <p class="about-lede reveal-up">It started with curiosity.<br/>
-      <span class="serif">Not the tidy kind — the kind that takes things apart.</span></p>
-
-      <ol class="timeline reveal-up">
-        <li class="tl-item">
-          <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-panel-0">
-            <span class="tl-marker" aria-hidden="true"></span>
-            <span class="tl-heading"><span class="tl-tag">ENTRY / A</span><h3>ELECTRICITY</h3></span>
-            <span class="tl-chevron" aria-hidden="true"></span>
-          </button>
-          <div class="tl-collapse"><div class="tl-collapse-inner" id="tl-panel-0">
-            <p>A house full of broken radios and extension cords I probably shouldn't have opened.</p>
-          </div></div>
-        </li>
-        <li class="tl-item">
-          <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-panel-1">
-            <span class="tl-marker" aria-hidden="true"></span>
-            <span class="tl-heading"><span class="tl-tag">ENTRY / B</span><h3>ELECTRONICS</h3></span>
-            <span class="tl-chevron" aria-hidden="true"></span>
-          </button>
-          <div class="tl-collapse"><div class="tl-collapse-inner" id="tl-panel-1">
-            <p>Breadboards, solder smoke, and learning that capacitors have polarity the hard way.</p>
-          </div></div>
-        </li>
-        <li class="tl-item">
-          <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-panel-2">
-            <span class="tl-marker" aria-hidden="true"></span>
-            <span class="tl-heading"><span class="tl-tag">ENTRY / C</span><h3>ESP32 / IOT</h3></span>
-            <span class="tl-chevron" aria-hidden="true"></span>
-          </button>
-          <div class="tl-collapse"><div class="tl-collapse-inner" id="tl-panel-2">
-            <p>Sensors everywhere. My room reported its own temperature before I did anything useful with it.</p>
-          </div></div>
-        </li>
-        <li class="tl-item">
-          <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-panel-3">
-            <span class="tl-marker" aria-hidden="true"></span>
-            <span class="tl-heading"><span class="tl-tag">ENTRY / D</span><h3>PROGRAMMING</h3></span>
-            <span class="tl-chevron" aria-hidden="true"></span>
-          </button>
-          <div class="tl-collapse"><div class="tl-collapse-inner" id="tl-panel-3">
-            <p>The hardware asked questions the firmware couldn't answer. So I went looking for better tools.</p>
-          </div></div>
-        </li>
-        <li class="tl-item">
-          <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-panel-4">
-            <span class="tl-marker" aria-hidden="true"></span>
-            <span class="tl-heading"><span class="tl-tag">ENTRY / E</span><h3>WEB DEVELOPMENT</h3></span>
-            <span class="tl-chevron" aria-hidden="true"></span>
-          </button>
-          <div class="tl-collapse"><div class="tl-collapse-inner" id="tl-panel-4">
-            <p>The browser turned out to be the most honest workbench I've ever used. Break it, refresh, fix it.</p>
-          </div></div>
-        </li>
-        <li class="tl-item">
-          <button type="button" class="tl-head" aria-expanded="false" aria-controls="tl-panel-5">
-            <span class="tl-marker" aria-hidden="true"></span>
-            <span class="tl-heading"><span class="tl-tag">ENTRY / F</span><h3>BUILDING THINGS</h3></span>
-            <span class="tl-chevron" aria-hidden="true"></span>
-          </button>
-          <div class="tl-collapse"><div class="tl-collapse-inner" id="tl-panel-5">
-            <p>Still here. Still taking things apart. Currently curious about whatever's on the next page of this log.</p>
-          </div></div>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 04 CONTACT ============ -->
-<section id="contact" class="layer layer-4 contact">
-  <div class="wrap">
-    <header class="sec-head">
-      <h2 class="sec-title">CONTACT<span>_CHANNEL</span></h2>
-      <span class="sec-meta">OPEN CHANNEL / NO FORMS</span>
-    </header>
-
-    <p class="contact-big reveal-up">LET'S TALK<span class="dot">.</span></p>
-    <p class="contact-sub reveal-up">If you've got something interesting,<br/>you know where to find me.</p>
-
-    <div class="channel-grid" id="channels"></div>
-
-    <footer class="site-foot">
-      <span>ARIQ / ARCHIVE — END OF DOCUMENT</span>
-      <span>PAGE 04 / 04</span>
-    </footer>
-  </div>
-</section>
-
+<section class="ch" id="contact" style="--h:170vh"><div class="pin">
+  <p class="big">Let's talk<em>.</em></p>
+  <p class="sub">If you've got something interesting, you know where to find me. Open channel, no forms.</p>
+  <div id="channels"></div>
+  <p class="gh" id="gh"></p>
+</div></section>
 </main>
-<!-- Three.js + GLTFLoader power the live 3D mascot (see avatar init
-     in script.js). All three are deferred, so load order is preserved;
-     if any fails (offline, blocked, etc.) the avatar init code detects
-     that and falls back to the monogram. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
-<script src="script.js" defer></script>
+
+<script type="module">
+const GH="rixs4k";
+const projects=[
+ {n:"01",t:"GitCanvas",k:"FULL-STACK",d:"A CLI script refactored into a production-grade FastAPI dashboard — layered backend, live WebSocket progress streaming, and Gitfiti-style commit pixel art. Dependency-free vanilla JS frontend, tested end-to-end.",s:["Python","FastAPI","WebSocket","ES Modules"]},
+ {n:"02",t:"VEXLANE",k:"WEB-APP",d:"A web app for motorcycle touring groups. Everybody sees everybody on one map, the group shares one destination, and each rider gets a route from where they actually stand. Lives inside an Android WebView, hosted free on GitHub Pages, no server needed.",s:["Next.js 15","TypeScript","Tailwind v4","Firebase","Cloudinary"],g:"https://github.com/RXSofc/touringmaps",dl:"https://github.com/RXSofc/touringmaps/releases/tag/APP"},
+ {n:"03",t:"NeoDrive",k:"HARDWARE",d:"A mini NAS running on an ESP32 with a neobrutalist web UI — MicroSD file management, music/video streaming, OTA updates, dual WiFi AP/STA modes, an OLED status display, and session-based auth.",s:["ESP32","C++","Web UI"]},
+ {n:"04",t:"DuitKu",k:"WEB APP",d:"A personal finance tracker using Google Sheets as a database. Daily dues tracking module, animated neobrutalist UI, dark matte theme, and a real test suite behind it.",s:["JavaScript","Google Sheets API","CSS"],g:"https://github.com/RXSofc/moneymoneymoney",u:"https://rxsofc.github.io/moneymoneymoney/"},
+ {n:"05",t:"VOID.CHAT",k:"WEB APP",d:"A real-time chat app on Firebase, rebuilt with a full bug-fix pass and a deep crimson neobrutalism redesign.",s:["JavaScript","Firebase","CSS"],g:"https://github.com/RXSofc/onevone",u:"https://rxsofc.github.io/onevone/"}
+];
+const strata=[
+ ["A","Electricity","A house full of broken radios and extension cords I probably shouldn't have opened."],
+ ["B","Electronics","Breadboards, solder smoke, and learning that capacitors have polarity the hard way."],
+ ["C","ESP32 / IoT","Sensors everywhere. My room reported its own temperature before I did anything useful with it."],
+ ["D","Programming","The hardware asked questions the firmware couldn't answer. So I went looking for better tools."],
+ ["E","Web development","The browser turned out to be the most honest workbench I've ever used. Break it, refresh, fix it."],
+ ["F","Building things","Still here. Still taking things apart. Currently curious about whatever's on the next layer."]
+];
+const contacts={instagram:"YOUR_INSTAGRAM",whatsapp:"YOUR_WHATSAPP_NUMBER",facebook:"YOUR_FACEBOOK",email:"rxsofc@gmail.com"};
+const ph=v=>!v||/^YOUR_/i.test(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let chips=[],sel=0;
+
+/* ---------- DOM content (works with or without WebGL) ---------- */
+const plist=$("#plist"),pinfo=$("#pinfo");
+projects.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=`<i>${p.n}</i>${esc(p.t)}`;b.onclick=()=>select(i);plist.appendChild(b)});
+function select(i){
+  sel=i;[...plist.children].forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-pressed",j===i)});
+  const p=projects[i],main=p.u||p.g||"";
+  pinfo.innerHTML=`<span class="tag">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.s.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`+
+   (main?`<a class="btn" href="${esc(main)}" target="_blank" rel="noopener">${p.u?"VIEW PROJECT":"VIEW SOURCE"} ↗</a>`:`<span class="btn" aria-disabled="true">NOT PUBLISHED YET</span>`)+
+   (p.u&&p.g?`<a class="btn g" href="${esc(p.g)}" target="_blank" rel="noopener">SOURCE ↗</a>`:"")+
+   (p.dl?`<a class="btn g" href="${esc(p.dl)}" target="_blank" rel="noopener">DOWNLOAD ↗</a>`:"");
+}
+select(0);
+const gauge=$("#gauge");
+gauge.innerHTML=strata.map(s=>`<li><button type="button" aria-label="Layer ${s[0]}: ${esc(s[1])}"><i>${s[0]}</i><span>${esc(s[1])}</span></button></li>`).join("");
+$("#lyrAll").innerHTML=strata.map(s=>`<li><span class="tag">ENTRY / ${s[0]}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></li>`).join("");
+const gBtn=[...gauge.querySelectorAll("button")],lyrBody=$(".lyr-body");
+function setLayer(i){
+  gBtn.forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("past",j<i);b.setAttribute("aria-current",j===i?"step":"false")});
+  const s=strata[i];$("#lyrL").textContent=s[0];$("#lyrT").textContent=`LAYER ${i+1} / ${strata.length}`;$("#lyrH").textContent=s[1];$("#lyrP").textContent=s[2];
+  lyrBody.classList.remove("swap");void lyrBody.offsetWidth;lyrBody.classList.add("swap");
+}
+setLayer(0);
+gBtn.forEach((b,i)=>b.addEventListener("click",()=>{const sec=$("#dive"),top=sec.getBoundingClientRect().top+scrollY,h=sec.offsetHeight-innerHeight;scrollTo({top:top+h*(i+.5)/strata.length,behavior:reduce?"auto":"smooth"})}));
+const ch=[];
+if(!ph(contacts.instagram))ch.push(["SOCIAL","INSTAGRAM",contacts.instagram]);
+if(!ph(contacts.whatsapp))ch.push(["DIRECT","WHATSAPP","https://wa.me/"+String(contacts.whatsapp).replace(/\D/g,"")]);
+if(!ph(contacts.facebook))ch.push(["SOCIAL","FACEBOOK",contacts.facebook]);
+if(!ph(contacts.email))ch.push(["PRIMARY CHANNEL",contacts.email,"mailto:"+contacts.email]);
+ch.push(["CODE","GITHUB / "+GH,"https://github.com/"+GH]);
+$("#channels").innerHTML=ch.map(c=>`<a class="channel" href="${esc(c[2])}"${c[2].startsWith("http")?' target="_blank" rel="noopener"':""}><small>${esc(c[0])}</small><b>${esc(c[1])}</b></a>`).join("");
+{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+ fetch("https://api.github.com/users/"+encodeURIComponent(GH),{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{$("#gh").innerHTML=`SYSTEM.STATUS / ONLINE — <b>${+d.public_repos||0}</b> REPOS · <b>${+d.followers||0}</b> FOLLOWERS`}).catch(()=>{}).finally(()=>clearTimeout(t))}
+
+/* ---------- 3D ---------- */
+const boot=$("#boot");
+try{
+  if(!document.createElement("canvas").getContext("webgl2"))throw new Error("no webgl2");
+  const T=await import("three");
+  const {GLTFLoader}=await import("three/addons/loaders/GLTFLoader.js");
+  const {RoundedBoxGeometry}=await import("three/addons/geometries/RoundedBoxGeometry.js");
+  const {RoomEnvironment}=await import("three/addons/environments/RoomEnvironment.js");
+  start(T,GLTFLoader,RoundedBoxGeometry,RoomEnvironment);
+}catch(e){
+  console.warn("3D disabled, static fallback:",e);
+  document.documentElement.classList.add("nogl");document.body.classList.add("nogl");boot.remove();
+}
+
+function start(T,GLTFLoader,RoundedBoxGeometry,RoomEnvironment){
+  const canvas=$("#gl");
+  const R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+  const pr=()=>Math.min(devicePixelRatio||1,innerWidth<720?1.5:2);
+  R.setPixelRatio(pr());R.setSize(innerWidth,innerHeight,false);
+  R.toneMapping=T.ACESFilmicToneMapping;R.autoClear=false;
+  const scene=new T.Scene();scene.background=new T.Color(0x050807);scene.fog=new T.FogExp2(0x050807,.03);
+  const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+  const cam=new T.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);
+  const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(3,5,6);scene.add(key);
+  const lime=new T.PointLight(0xc6ff3d,40,16,2);lime.position.set(0,0,4);scene.add(lime);
+  const hot=new T.PointLight(0xff5a1f,50,18,2);hot.position.set(-4,-2,-1);scene.add(hot);
+  const rig=new T.Group();scene.add(rig);
+  const uTime={value:0};
+  const VS="varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}";
+  const FS_TR="uniform float uTime,uLen,uOff;varying vec2 vUv;void main(){float a=vUv.x*uLen+uOff;float p=smoothstep(.82,1.,sin(a*1.7-uTime*3.));vec3 c=mix(vec3(.06,.3,.18),vec3(.78,1.,.24),p);gl_FragColor=vec4(c,1.);}";
+  const cv=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+  const tex=c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+
+  /* shells */
+  const shellMat=new T.MeshStandardMaterial({color:0x151b19,metalness:.9,roughness:.28});
+  const front=new T.Group(),fm=new T.Mesh(new RoundedBoxGeometry(6.9,4.7,.3,5,.22),shellMat);front.add(fm);
+  {const c=cv(512,256),x=c.getContext("2d");x.fillStyle="#c6ff3d";x.font="700 64px monospace";x.fillText("RXS-4K",24,100);x.fillStyle="#ff5a1f";x.fillRect(24,130,60,10);x.fillStyle="#93a39a";x.font="500 24px monospace";x.fillText("REV.A  DO NOT OPEN",24,190);
+   const l=new T.Mesh(new T.PlaneGeometry(2.4,1.2),new T.MeshBasicMaterial({map:tex(c),transparent:true}));l.position.set(-2.1,-1.5,.16);front.add(l)}
+  const back=new T.Mesh(new RoundedBoxGeometry(6.9,4.7,.3,5,.22),shellMat);back.position.z=-.25;rig.add(back);
+  rig.add(front);
+
+  /* board */
+  const pcb=(()=>{const c=cv(1024,672),x=c.getContext("2d");x.fillStyle="#07130f";x.fillRect(0,0,1024,672);x.strokeStyle="#0f3a2a";x.lineWidth=3;let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+   for(let i=0;i<140;i++){let px=r()*1024,py=r()*672;x.beginPath();x.moveTo(px,py);for(let k=0;k<3;k++){if(r()<.5)px+=(r()-.5)*260;else py+=(r()-.5)*260;x.lineTo(px,py)}x.stroke();x.fillStyle="#14523a";x.beginPath();x.arc(px,py,5,0,7);x.fill()}
+   x.fillStyle="#2b6f52";x.font="600 20px monospace";x.fillText("RXS-4K  REV.A  // TEARDOWN UNIT",24,650);return tex(c)})();
+  const bs=new T.MeshStandardMaterial({color:0x06100c,roughness:.7});
+  const board=new T.Mesh(new T.BoxGeometry(6.4,4.2,.12),[bs,bs,bs,bs,new T.MeshStandardMaterial({map:pcb,roughness:.55,metalness:.2}),bs]);rig.add(board);
+
+  /* chips = projects */
+  const gold=new T.MeshStandardMaterial({color:0xd6a93a,metalness:1,roughness:.3});
+  const side=new T.MeshStandardMaterial({color:0x0d1110,metalness:.6,roughness:.4});
+  const pg=new T.BoxGeometry(.12,.05,.03);
+  const spec=[[-2,1,1.2,1.1],[.1,1.15,1.1,1.1],[2,.9,1.2,1],[-1,-.5,1.3,1.1],[1.4,-.55,1.3,1.1]];
+  const pinX=[-2.5,-1.8,-1.1,-.4,.3,1,1.7,2.4],route=[0,2,4,5,7];
+  const strip=(x1,y1,x2,y2,off)=>{const len=Math.hypot(x2-x1,y2-y1);if(len<.001)return 0;
+   const m=new T.Mesh(new T.PlaneGeometry(len,.045),new T.ShaderMaterial({uniforms:{uTime,uLen:{value:len},uOff:{value:off}},vertexShader:VS,fragmentShader:FS_TR}));
+   m.position.set((x1+x2)/2,(y1+y2)/2,.07);m.rotation.z=Math.atan2(y2-y1,x2-x1);rig.add(m);return len};
+  projects.forEach((p,i)=>{
+    const [cx,cy,w,h]=spec[i],c=cv(256,256),x=c.getContext("2d");
+    x.fillStyle="#0b0f0e";x.fillRect(0,0,256,256);x.strokeStyle="#c6ff3d";x.lineWidth=4;x.strokeRect(10,10,236,236);
+    x.fillStyle="#ff5a1f";x.beginPath();x.arc(32,32,7,0,7);x.fill();
+    x.fillStyle="#c6ff3d";x.font="700 90px monospace";x.fillText(p.n,28,138);
+    x.fillStyle="#e8efe9";x.font="700 30px monospace";x.fillText(p.t.toUpperCase().slice(0,10),28,190);
+    x.fillStyle="#93a39a";x.font="20px monospace";x.fillText(p.k,28,226);
+    const top=new T.MeshStandardMaterial({map:tex(c),metalness:.4,roughness:.35,emissive:0xc6ff3d,emissiveIntensity:0});
+    const m=new T.Mesh(new T.BoxGeometry(w,h,.16),[side,side,side,side,top,side]);
+    m.position.set(cx,cy,.14);m.userData.i=i;rig.add(m);
+    for(let k=0;k<5;k++)for(const sg of[-1,1]){const pn=new T.Mesh(pg,gold);pn.position.set(cx+sg*(w/2+.05),cy-h/2+.14+k*(h-.28)/4,.1);rig.add(pn)}
+    const yb=-1.5-.12*i,px=pinX[route[i]];let o=0;
+    o+=strip(cx,cy-h/2,cx,yb,o);o+=strip(cx,yb,px,yb,o);strip(px,yb,px,-2.1,o);
+    chips.push({m,top,base:.14,y:0});
+  });
+
+  /* edge connector = contact */
+  const pins=pinX.map(px=>{const m=new T.Mesh(new T.BoxGeometry(.34,.62,.05),new T.MeshStandardMaterial({color:0xd6a93a,metalness:1,roughness:.25,emissive:0xc6ff3d,emissiveIntensity:0}));m.position.set(px,-2.35,0);rig.add(m);return m});
+  const live=Math.min(pins.length,Math.max(2,ch.length));
+
+  /* mascot rides on the front shell */
+  let mascot=null;
+  new GLTFLoader().load("assets/EVILVOIDteam_icon.glb",g=>{
+    const m=g.scene,b=new T.Box3().setFromObject(m),sz=b.getSize(new T.Vector3()),ct=b.getCenter(new T.Vector3());
+    m.position.sub(ct);const w=new T.Group();w.add(m);w.scale.setScalar(2.7/(Math.max(sz.x,sz.y,sz.z)||1));
+    mascot=new T.Group();mascot.add(w);mascot.position.set(0,.25,1.5);front.add(mascot);
+  },e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);$("#bootB").style.width=p+"%";$("#bootT").textContent="POWERING ON "+p+"%"}},()=>{});
+
+  /* die dive: screen-space shader */
+  const dieMat=new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,
+    uniforms:{uT:uTime,uZ:{value:0},uDie:{value:0},uA:{value:innerWidth/innerHeight}},
+    vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
+    fragmentShader:`uniform float uT,uZ,uDie,uA;varying vec2 vUv;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+  vec2 p=(vUv-.5)*vec2(uA,1.);
+  p+=vec2(sin(uT*.35),cos(uT*.27))*.02;
+  float r=max(max(abs(p.x),abs(p.y)),.002);
+  bool xw=abs(p.x)>abs(p.y);
+  float u=xw?p.y/abs(p.x):p.x/abs(p.y);
+  float wid=xw?(p.x>0.?1.:2.):(p.y>0.?3.:4.);
+  float depth=.22/r+uZ*8.+uT*.5;
+  float lanes=14.,t=u*.5+.5;
+  float li=floor(t*lanes),lf=fract(t*lanes);
+  float rl=h(vec2(li,wid));
+  float lane=smoothstep(.22,.12,abs(lf-.5));
+  float seg=step(.3,h(vec2(li+wid*17.,floor(depth*2.2))));
+  float pulse=smoothstep(.86,1.,sin(depth*7.+uT*(1.+rl*2.5)*2.+rl*60.))*lane*seg;
+  float blk=step(.9,h(vec2(li*3.1+wid,floor(depth*3.))))*(1.-lane)*.3;
+  float d3=abs(fract(depth/1.1)-.5);
+  float ring=smoothstep(.44,.5,d3)*(1.-smoothstep(.3,.6,r));
+  float gate=ring*step(mod(floor(depth/1.1),5.),.5);
+  float hotl=step(.88,rl);
+  vec3 col=vec3(.008,.025,.018);
+  col+=mix(vec3(.1,.5,.22),vec3(.9,.35,.12),hotl)*lane*(.12+seg*.3);
+  col+=mix(vec3(.78,1.,.24),vec3(1.,.5,.2),hotl)*pulse*1.4;
+  col+=vec3(.06,.34,.16)*blk*1.4;
+  col+=vec3(.7,.95,.3)*ring*.55+vec3(1.,.4,.12)*gate*1.4;
+  col*=mix(.2,1.,smoothstep(.03,.14,r));
+  col+=vec3(.5,.9,.3)*.01/(r+.03);
+  float d=length(vUv-.5)*1.2;
+  col*=1.-d*d*.9;
+  gl_FragColor=vec4(col,clamp((uDie*1.5-d)/.25,0.,1.));
+}`});
+  const dieScene=new T.Scene(),dieCam=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  dieScene.add(new T.Mesh(new T.PlaneGeometry(2,2),dieMat));
+
+  /* scroll -> camera path */
+  const K=[
+   {p:[0,.1,10],l:[0,0,0],r:0},{p:[0,.3,9],l:[0,0,0],r:0},{p:[0,2.4,7.4],l:[0,0,0],r:-.55},
+   {p:[0,3.4,5.6],l:[0,-.2,0],r:-.95},{p:[0,1.6,2.2],l:[-.1,-.2,.3],r:-1.1},{p:[0,-.2,6.2],l:[0,-3.1,0],r:-.7}];
+  const secs=["hero","tear","proj","dive","contact"].map(id=>document.getElementById(id));
+  const navA=[...document.querySelectorAll(".nav a.c")],hud=$("#hud");
+  const names=["SHELL","TEARDOWN","BOARD","SILICON","CONNECTOR"];
+  const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+  const calc=()=>{let S=0;for(const s of secs){const r=s.getBoundingClientRect(),h=r.height-innerHeight;S+=h<=0?(r.top<=0?1:0):Math.min(1,Math.max(0,-r.top/h))}return S};
+  let cs=calc(),px=0,py=0,tx=0,ty=0,hov=-1,lastTxt="",lastLi=0,prev=performance.now();
+  addEventListener("pointermove",e=>{tx=e.clientX/innerWidth*2-1;ty=-(e.clientY/innerHeight*2-1)},{passive:true});
+  const ray=new T.Raycaster(),v2=new T.Vector2(),L=new T.Vector3(),P=new T.Vector3();
+  addEventListener("click",()=>{if(hov>=0)select(hov)});
+  addEventListener("resize",()=>{R.setPixelRatio(pr());R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();dieMat.uniforms.uA.value=cam.aspect});
+
+  function frame(now){
+    const dt=Math.min(.05,(now-prev)/1000);prev=now;uTime.value=now/1000;
+    cs+=(calc()-cs)*(1-Math.exp(-dt*(reduce?60:5)));
+    const i=Math.min(4,Math.floor(cs)),f=cs-i,e=f*f*(3-2*f),a=K[i],b=K[i+1];
+    const mix=(k)=>a[k]+(b[k]-a[k])*e;
+    L.set(a.l[0]+(b.l[0]-a.l[0])*e,a.l[1]+(b.l[1]-a.l[1])*e,a.l[2]+(b.l[2]-a.l[2])*e);
+    P.set(a.p[0]+(b.p[0]-a.p[0])*e,a.p[1]+(b.p[1]-a.p[1])*e,a.p[2]+(b.p[2]-a.p[2])*e);
+    px+=(tx-px)*(1-Math.exp(-dt*4));py+=(ty-py)*(1-Math.exp(-dt*4));
+    const m=Math.max(1,1.2/cam.aspect);P.sub(L).multiplyScalar(m).add(L);
+    cam.position.copy(P);cam.lookAt(L.x+px*.35,L.y+py*.2,L.z);
+    rig.rotation.x=mix("r");rig.position.y=reduce?0:Math.sin(now/900)*.05*(1-sm(0,2,cs));
+    const o=sm(1,2,cs);
+    front.position.set(o*9,o*3.6,.24+o*3);front.rotation.set(o*.2,o*-.9,o*.5);
+    if(mascot){mascot.rotation.y=reduce?.3:now/1600+px*.6;mascot.rotation.x=-py*.2}
+    lime.position.set(px*4,py*3,4);
+    const live2=cs>1.8&&cs<3.4;
+    if(live2){v2.set(tx,ty);ray.setFromCamera(v2,cam);const h=ray.intersectObjects(chips.map(c=>c.m))[0];hov=h?h.object.userData.i:-1}else hov=-1;
+    canvas.style.cursor=hov>=0?"pointer":"";
+    chips.forEach((c,j)=>{c.top.emissiveIntensity+=(((j===sel)?.55:(j===hov?.3:0))-c.top.emissiveIntensity)*.15;c.y+=(((j===sel)?.14:0)-c.y)*.12;c.m.position.z=c.base+c.y});
+    const pu=sm(4,5,cs);pins.forEach((p,j)=>{p.material.emissiveIntensity=j<live?pu*(.6+.4*Math.sin(now/300+j)):0});
+    dieMat.uniforms.uDie.value=sm(2.75,3.35,cs)*(1-sm(4,4.35,cs));
+    dieMat.uniforms.uZ.value=Math.min(1,Math.max(0,cs-3))*2.5;
+    const li=Math.min(5,Math.floor(Math.min(.999,Math.max(0,cs-3))*6));
+    if(li!==lastLi){setLayer(li);lastLi=li}
+    const ci=Math.min(4,Math.floor(cs+.0001)),txt=`LAYER 0${ci+1} / ${names[ci]}`;
+    if(txt!==lastTxt){hud.textContent=txt;navA.forEach((n,j)=>n.classList.toggle("on",j===ci));lastTxt=txt}
+    R.clear();R.render(scene,cam);R.render(dieScene,dieCam);
+    if(boot&&!boot.classList.contains("off"))boot.classList.add("off");
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
 </body>
 </html>
